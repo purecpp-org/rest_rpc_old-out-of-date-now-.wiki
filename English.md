@@ -29,9 +29,9 @@ The most important feature of rest_rpc is easy to use. The developers can invoke
 
 ## Usage
 
-我们以一个最简单的例子来展示如何使用rest_rpc，这个例子中，服务器提供了一个 int add(int a, int b) RPC服务接口，客户端通过RPC调用获取远程调用的结果。
+Let's use a simple example to demonstrate how to use rest_rpc. The server provide an RPC service interface of int add(int a, int b). The Client get the result by RPC.
 
-- 服务器端代码
+- Server side code:
 
 		#include <rest_rpc/server.hpp>
 		using namespace timax::rpc;
@@ -43,8 +43,8 @@ The most important feature of rest_rpc is easy to use. The developers can invoke
 
 		int main()
 		{
-			using codec_type = msgpack_codec; //选择序列化方式，支持json,msgpack等种方式，可以自己扩展
-			auto sp = std::make_shared<server<codec_type>>(port, thread_num); //创建server
+			using codec_type = msgpack_codec; // Select the serialization method, support json, msgpack and other
+			auto sp = std::make_shared<server<codec_type>>(port, thread_num); // create server
 			
 			//注册业务逻辑处理函数，支持普通函数，函数对象，lambda,std::function和成员函数，你想用什么就用什么，没有任何限制
 			sp->register_handler("add", add); 
