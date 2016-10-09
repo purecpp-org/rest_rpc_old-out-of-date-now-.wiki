@@ -263,7 +263,7 @@ The code has good readability.
 If you have more expectations, please continue read.
 
 ## There is something else?
-Yes, there are some special things. rest_rpc provides not only RPC function, but also more interesting features, such as subscribe-publish! Yes, you're not wrong, rest_rpc has pub/sub function. Why does RPC framework provides pub/sub function? In fact, RPC and the pub/sub is similar. RPC can be treat as a special pub/sub model, that is, the publishers and subscribers are their own. The pub/sub model can be treat as a special extension of the RPC, that is, the person initiating the RPC call and the person receiving the RPC call result is a different person. Based on these similarities, rest_rpc implement handy the pub/sub model by the way. Pub/Sub mode is also very simple to use, almost as RPC calls. The following is a pub/sub example.
+Yes, there are some special things. rest_rpc provides not only RPC function, but also more interesting features, such as publish-subscribe! Yes, you're not wrong, rest_rpc has pub/sub function. Why does RPC framework provides pub/sub function? In fact, RPC and the pub/sub is similar. RPC can be treat as a special pub/sub model, that is, the publishers and subscribers are their own. The pub/sub model can be treat as a special extension of the RPC, that is, the person initiating the RPC call and the person receiving the RPC call result is a different person. Based on these similarities, rest_rpc implement handy the pub/sub model by the way. Pub/Sub mode is also very simple to use, almost as RPC calls. The following is a pub/sub example.
 
 
 - Server side code
