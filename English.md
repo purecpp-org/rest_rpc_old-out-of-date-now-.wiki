@@ -9,7 +9,8 @@
 - Flexible: the serialization method can be freely customized, such as json，msgpack
 - Supports synchronous and asynchronous calls
 
-这几个特点也是之前的文章里提到的[评价一个RPC是否好用的标准](http://blog.csdn.net/qicosmos/article/details/52386920)，无疑rest_rpc完全符合这些标准，是一个真正好用的RPC，并且还走得更远。
+These features are also mentioned in the article [Evaluation of an RPC is easy to use standard](http://blog.csdn.net/qicosmos/article/details/52386920).
+无疑rest_rpc完全符合这些标准，是一个真正好用的RPC，并且还走得更远。
 
 传统的网络库处理业务逻辑的过程一般分为5步：
 
