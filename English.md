@@ -254,7 +254,7 @@ rest_rpc has very high performance. The following test result of add RPC service
 Above test is run on a 12 core (2.4G Hz) 24-thread server, the CPU utilization is 63% when qps is 460000.
 
 ## Code quality
-The below code quality picture is detected by tool.
+The below picture is created by code quality detect tool.
 ![](https://github.com/topcpporg/rest_rpc/blob/master/code_check.png)
 The code has good readability.
 
