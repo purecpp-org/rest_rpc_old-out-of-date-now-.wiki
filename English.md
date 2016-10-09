@@ -13,15 +13,15 @@ These features are also mentioned in the article of [The standards how to evalua
 
 The business logic processing of traditional network library is generally divided into the following five steps:
 
-1. receive nework data;
-2. 解析网络数据；
-3. 调用业务逻辑；
-4. 打包结果；
-5. 发送数据；
+1. Receive nework data;
+2. Analysis network data;
+3. Call business logic;
+4. Pack result;
+5. Send data;
 
-如果使用rest_rpc，就只有1步了
+There's only one step if you use rest_rpc.
 
-1.只需要调用业务逻辑（其他的框架都帮你做好了）。
+1. Call business logic(rest_rpc will do other tasks for you).
 
 rest_rpc提供**一站式服务**，将1，2，4，5步完全省略掉，让用户只用关注第3步的业务逻辑即可，省心省力！如果用户之前用到了其他的网络库，想换成rest_rpc也很简单，不需要做任何修改，只要把业务逻辑函数注册一下就行了，可以直接复用，什么都不用改，省心省力！
 
