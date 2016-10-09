@@ -23,7 +23,7 @@ There's only one step if you use rest_rpc.
 
 1. Call business logic(rest_rpc will do other tasks for you).
 
-rest_rpc提供**一站式服务**，将1，2，4，5步完全省略掉，让用户只用关注第3步的业务逻辑即可，省心省力！如果用户之前用到了其他的网络库，想换成rest_rpc也很简单，不需要做任何修改，只要把业务逻辑函数注册一下就行了，可以直接复用，什么都不用改，省心省力！
+rest_rpc provides **one-stop service**. The other four steps are omitted altogether. Developers only need to focus on business logic, save much labor and worries!
 
 rest_rpc的最主要的特点是好用，用户只需要像本地调用那样去调用RPC服务接口，无需关注框架和网络的细节既可以实现远程调用,只需要关注自己的业务逻辑即可。除了易用的特点之外，rest_rpc还具备很好的灵活性，用户可以选择RPC序列化的方式，还支持自定义的序列化方式。
 
