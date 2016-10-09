@@ -17,7 +17,7 @@ The business logic processing of traditional network library is generally divide
 2. Analysis network data;
 3. Call business logic;
 4. Pack result;
-5. Send data;
+5. Send data.
 
 There's only one step if you use rest_rpc.
 
@@ -25,7 +25,7 @@ There's only one step if you use rest_rpc.
 
 rest_rpc provides **one-stop service**. The other four steps are omitted altogether. Developers only need to focus on business logic, save much labor and worries!
 
-rest_rpc的最主要的特点是好用，用户只需要像本地调用那样去调用RPC服务接口，无需关注框架和网络的细节既可以实现远程调用,只需要关注自己的业务逻辑即可。除了易用的特点之外，rest_rpc还具备很好的灵活性，用户可以选择RPC序列化的方式，还支持自定义的序列化方式。
+The most important feature of rest_rpc is easy to use. The developers can invoke the RPC service interface as the local call, only to focus on their own business logic, without understanding of the framework or the network. rest_rpc is also very flexible, the developers can choose the way of serialization, and also support the custom serialization.
 
 ## rest_rpc的使用
 
