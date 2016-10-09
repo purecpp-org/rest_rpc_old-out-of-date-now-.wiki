@@ -43,10 +43,10 @@ Let's use a simple example to demonstrate how to use rest_rpc. The server provid
 
 		int main()
 		{
-			using codec_type = msgpack_codec; // Select the serialization method, support json, msgpack and other
+			using codec_type = msgpack_codec; // Select the serialization way, support json, msgpack, or other customized methods
 			auto sp = std::make_shared<server<codec_type>>(port, thread_num); // create server
 			
-			//注册业务逻辑处理函数，支持普通函数，函数对象，lambda,std::function和成员函数，你想用什么就用什么，没有任何限制
+			// Register the business logic processing functions, support normal function, function object, lambda, std::function, or class member function. You can use anything, no restriction.
 			sp->register_handler("add", add); 
 	
 			sp->start();
@@ -55,17 +55,17 @@ Let's use a simple example to demonstrate how to use rest_rpc. The server provid
 		}		
 		
 	
-- 同步客户端代码
+- Synchronous client side code
 
 		#include <rest_rpc/client.hpp>
 		using namespace timax::rpc;
 
-		//定义调用约定，为了在编译期检查调用是否有误
+		// Defines the call definition, check the call at compile time
 		TIMAX_DEFINE_PROTOCOL(add, int(int, int));
 
 		int main()
 		{
-			// 定义客户端类型为同步，序列化方式为msgpack
+			// Define synchronous client type and msgpack serialization method 
 			sync_client<msgpack_codec> client; 
 			
 			// C++的客户端采用非面向连接的设计
