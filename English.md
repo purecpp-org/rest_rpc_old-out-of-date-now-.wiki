@@ -133,10 +133,10 @@ This example will demonstrate the RPC interface which contains binary data. Some
 		}
 
 ## Compile
-rest_rpc是由c++14编写的，因此需要支持C++14的编译器，windwos上需要vs2015, linux需要gcc5.0+, 除此之外还用到了boost，因此还需要boost库。
+rest_rpc needs c++ compiler which support c++14, sush as VS2015 on windwos, gcc 5.0+ on linux. And also need boost library 1.55+.
 
-## RPC调用需要注意的地方
-需要注意的地方主要是就是客户端需要做异常处理，因为RPC调用可能会失败，出错的原因比较多，可能是客户端和服务器的连接断开了，也可能是服务器没有提供这个RPC服务，也可能是服务器提供的RPC服务发生了异常。总之，rest_rpc框架会将错误码和出错信息作为异常抛出来。所以更完整的做法是在call之外捕获一下异常，做异常处理。
+## Notice
+The client needs to do exception handling because the RPC call may fail. There are many reasons, such as: the network between server and client is broken; server don't provide this RPC service; Server occures internal exception. In short, the rest_rpc framework throws error codes and error messages as exceptions. So it is better to catch exceptions outside the call.
 
 		try
 		{
