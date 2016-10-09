@@ -258,9 +258,9 @@ The below picture is created by code quality detect tool.
 ![](https://github.com/topcpporg/rest_rpc/blob/master/code_check.png)
 The code has good readability.
 
-** 如果你仅仅需要RPC的话，看到这里就可以不用往下看了**。
+**If you only need RPC, then you can stop reading**。
 
-如果你还有更多期待，请往下看。
+If you have more expectations, please continue read.
 
 ## 还有点其他的什么吗？
 是的，还有一些特别的东西，rest_rpc不是仅仅提供了一个RPC功能而已，还提供了更有趣的功能，比如订阅-发布!是的，你没看错，rest_rpc具备pub/sub功能，也许有人会觉得奇怪，为什么RPC框架会提供订阅-发布功能呢。其实，RPC和订阅-发布是有相通的地方。RPC可以看作是一个特殊的订阅-发布模式，即订阅者和发布者都是自己，而订阅-发布模式又可以看作是一个特殊的扩展了的RPC，即发起RPC调用的人和接收RPC调用结果的人是不同的人。正是看到了这种相通性，rest_rpc顺手就实现了订阅-发布模式。订阅-发布模式用起来也很简单，和RPC调用差不多，下面来看一个订阅发布的例子。
