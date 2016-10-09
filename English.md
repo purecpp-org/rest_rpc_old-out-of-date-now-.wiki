@@ -68,20 +68,19 @@ Let's use a simple example to demonstrate how to use rest_rpc. The server provid
 			// Define synchronous client type and msgpack serialization method 
 			sync_client<msgpack_codec> client; 
 			
-			// C++的客户端采用非面向连接的设计
+			// C++ client only need to set the endpoint, no need to to create a connection manually
 			auto endpoint = get_tcp_endpoint("127.0.0.1", port); 
 
-			// RPC调用
-			// C++的rpc调用是类型安全的，call会帮用户做编译期参数类型检查，并支持C++函数形参的安全隐式类型转换
+			// C++ rpc call is type safe, the call function will check the parameter type at compile time, and supports secure implicit conversion of function parameters
 			auto result = client.call(endpoint, add, 1, 2); 
 			assert(result == 3);
 
-			// 安全的隐式类型转换，会把浮点数转换为int
+			// Secure implicit type conversion, will convert float to int
 			result = client.call(endpoint, add, 1.0, 2.0f);
 			assert(result == 3);
 		}
 
-至此，一个RPC程序就完成了，无论是服务器还是客户端，代码都非常少，总共都不到10行代码，用户只需要关注业务逻辑即可，无需关注网络或者框架细节，而且和调用本地函数一样，非常好用，没有任何限制。
+An RPC program is completed now. The codes of both server and client are very small. Developers only need to focus on business logic, no need to concern for network or framework details. The program run as local function, is very easy to use, without any restrictions.
 
 - 异步客户端代码
 
