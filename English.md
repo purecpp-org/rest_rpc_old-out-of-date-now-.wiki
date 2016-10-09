@@ -249,13 +249,13 @@ Asynchronous client not only has asynchronous interface, but also has synchronou
 
 ## Performance Testing
 rest_rpc has very high performance. The following test result of add RPC service interface is using asynchronous client. Because RPC is the request-response model, so this is a ping-pong test include the business logic, data unpacking, business execution, data packing and sending process in fact.
-![](../../bench.png)
+![](https://github.com/topcpporg/rest_rpc/blob/master/bench.png)
 
 上面是在一台12核（主频2.4G）24线程的服务器上测试的，qps为46万时，cpu占用63%左右。
 
 ## 代码质量
 下面是用工具检测的代码质量图
-![](../../source.png)
+![](https://github.com/topcpporg/rest_rpc/blob/master/code_check.png)
 代码的可读性较好。
 
 ** 如果你仅仅需要RPC的话，看到这里就可以不用往下看了**。
