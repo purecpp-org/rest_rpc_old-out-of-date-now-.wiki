@@ -266,7 +266,7 @@ If you have more expectations, please continue read.
 Yes, there are some special things. rest_rpc provides not only RPC function, but also more interesting features, such as subscribe-publish! Yes, you're not wrong, rest_rpc has pub/sub function. Why does RPC framework provides pub/sub function? In fact, RPC and the pub/sub is similar. RPC can be treat as a special pub/sub model, that is, the publishers and subscribers are their own. The pub/sub model can be treat as a special extension of the RPC, that is, the person initiating the RPC call and the person receiving the RPC call result is a different person. Based on these similarities, rest_rpc implement handy the pub/sub model by the way. Pub/Sub mode is also very simple to use, almost as RPC calls. The following is a pub/sub example.
 
 
-- 服务器端代码
+- Server side code
 
 		#include <rest_rpc/server.hpp>
 		using namespace timax::rpc;
@@ -278,22 +278,22 @@ Yes, there are some special things. rest_rpc provides not only RPC function, but
 
 		int main()
 		{
-			using codec_type = msgpack_codec; //选择序列化方式，默认支持json,msgpack等种方式，可以自己扩展
-			auto sp = std::make_shared<server<codec_type>>(port, thread_num); //创建server
+			using codec_type = msgpack_codec; // // Select serialization, support json, msgpack, users can can extend
+			auto sp = std::make_shared<server<codec_type>>(port, thread_num); // create server
 
-			//服务器提供add主题
+			// server provides add topic
 			sp->register_handler("sub_add", &add, [sp](auto conn, auto r) 
 			{
-				sp->pub("sub_add", r);         //向订阅该主题的客户端广播
+				sp->pub("sub_add", r);         // broadcast to all subscribers
 			});
 	
 			sp->start();
 			// .....
 		}
 
-- pub客户端代码
+- Pub client side code
 
-鉴于pub和sub天然的异步属性，我们只在异步客户端实现了这个接口，同步客户端暂不支持
+Because of pub/sub mode's natural asynchronous properties, we only achieve this interface for the asynchronous client, synchronization client is not supported temporarily.
 
 		#include <rest_rpc/client.hpp>
 		using namespace timax::rpc;
@@ -304,15 +304,15 @@ Yes, there are some special things. rest_rpc provides not only RPC function, but
 		{
 			// ......
 
-			async_client<msgpack_codec> client; //定义异步客户端，序列化方式为msgpack
+			async_client<msgpack_codec> client; // define asynchronous client and msgpack serialization
 			auto endpoint = get_tcp_endpoint("127.0.0.1", 9000);
 
-			client.call(endpoint，sub_add, 1, 2); //pub本质上就是一个rpc调用
+			client.call(endpoint，sub_add, 1, 2); // pub is essentially an RPC call
 
 			// .....
 		}
 
-- sub客户端代码
+- Sub client code
 
 		#include <rest_rpc/client.hpp>
 		using namespace timax::rpc;
@@ -331,4 +331,4 @@ Yes, there are some special things. rest_rpc provides not only RPC function, but
 			// ......
 		}
 
-订阅发布还是那么简单。rest_rpc相比其他的RPC框架，不仅仅提供了更加易用、灵活的RPC接口，还提供了额外的订阅发布功能，而且订阅-发布可以和RPC调用随时结合起来使用，使得RPC和订阅-发布的功能更加强大。
+Pub/Sub mode is so simple. Compared to other RPC frameworks, rest_rpc provides not only easy-to-use and flexible RPC interface, but also additional pub/sub capabilities. And pub/sub can be combined with RPC calls at any time, this make the rest_rpc more powerful.
