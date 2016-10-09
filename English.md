@@ -187,16 +187,16 @@ Synchronous client will block the call thread, this reduces performance when sim
 		{
 			using namespace std::chorno_literals;
 
-			// 导出使用msgpack进行序列化的异步客户端
+			// Export an asynchronous client that using msgpack serialization
 			using async_client_t = timax::rpc::async_client<timax::rpc::msgpack_codec>;
 
-			// server的IP地址和端口号
+			// server's IP address and port
 			auto endpoint = get_tcp_endpoint("127.0.0.1", 9000);
 
-			// 我们异步客户端对象实例
+			// asynchronous client instance
 			async_client_t async_client;
 
-			// 调用一个rpc，使用when_ok注册一个成功回调，when_error注册一个失败回调，并用timeout设置超时时间10秒
+			// Call RPC, use when_ok to register a success callback, use when_error to register a failure callback, and use timeout to set timeout time is 10 seconds
 			async_client.call(endpoint, client::add, 1, 2).when_ok([](auto r)
 			{
 				std::cout << r << std::endl;
@@ -209,8 +209,8 @@ Synchronous client will block the call thread, this reduces performance when sim
 			return 0;
 		}
 
-- 异步客户端同步接口
-异步客户端除了纯异步以外，还有同步接口，可以让用户选择在何时阻塞。
+- Asynchronous client's synchronous interface
+Asynchronous client not only has asynchronous interface, but also has synchronous interface. So developer can choose when and where to block.
 
 		#include <rest_rpc/rpc.hpp>
 
