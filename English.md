@@ -43,7 +43,7 @@ Let's use a simple example to demonstrate how to use rest_rpc. The server provid
 
 		int main()
 		{
-			using codec_type = msgpack_codec; // Select the serialization way, support json, msgpack, or other customized methods
+			using codec_type = msgpack_codec; // Select serialization, support json, msgpack, or other customized methods
 			auto sp = std::make_shared<server<codec_type>>(port, thread_num); // create server
 			
 			// Register the business logic processing functions, support normal function, function object, lambda, std::function, or class member function. You can use anything, no restriction.
@@ -86,9 +86,9 @@ An RPC program is completed now. The codes of both server and client are very sm
 
 #### A more complex example
 
-这个例子将展示RPC接口中含有二进制数据的情况，有些RPC框架如果要支持二进制的话，需要将二进制做一些转换，比如base64转换之类的，rest_rpc支持原始的二进制数据，无需做任何转换。
+This example will demonstrate the RPC interface which contains binary data. Some RPC framework need to do binary conversion, such as BASE64, if encounter binary data. Rest_rpc support the original binary data, without any conversion.
 
-- 服务器端代码
+- Server side code
 
 		#include <rest_rpc/server.hpp>
 		using namespace timax::rpc;
@@ -103,7 +103,7 @@ An RPC program is completed now. The codes of both server and client are very sm
 
 		int main()
 		{
-			using codec_type = msgpack_codec; //选择序列化方式，默认支持json,msgpack等种方式，可以自己扩展
+			using codec_type = msgpack_codec; // Select serialization, support json, msgpack, users can can extend
 			auto sp = std::make_shared<server<codec_type>>(port, thread_num); //创建server
 
 			test t;
