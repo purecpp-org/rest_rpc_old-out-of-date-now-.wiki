@@ -148,7 +148,7 @@ The client needs to do exception handling because the RPC call may fail. There a
 			std::cout << e.get_error_message() << std::endl;
 		}
 
-此外，服务器在默认情况下是在io线程中执行业务函数的，如果用户需要执行一个非常耗时的操作，rest_rpc提供了一个异步执行业务函数的接口。
+In addition, the server executes the business function in the io thread by default. If the user needs to perform a very time-consuming operation, rest_rpc provides an interface to perform business functions asynchronously.
 
 		// .....
 		namespace your_project
@@ -164,17 +164,17 @@ The client needs to do exception handling because the RPC call may fail. There a
 		{
 			// ....
 
-			// 使用异步注册业务函数， 业务函数不会阻塞IO线程
+			// Business functions do not block IO threads if register an asynchronous business function
 			server->async_register_handler("time_consuming", 
 				your_project::some_task_takes_a_lot_of_time);
 
 			// ...
 		} 
 
-## 异步客户端
-同步客户端会阻塞调用call的线程，虽然简化了逻辑但是也降低了性能。rest_rpc也实现了异步客户端，接口也很好用。
+## Asynchronous client
+Synchronous client will block the call thread, this reduces performance when simplifying the logic. rest_rpc also implements an asynchronous client which is easy to use.
 
-- 异步客户端示例
+- Asynchronous client example
 
 		#include <rest_rpc/rpc.hpp>
 
