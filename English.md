@@ -211,7 +211,7 @@ Synchronous client will block the call thread, this reduces performance when sim
 
 - Asynchronous client's synchronous interface
 
-Asynchronous client not only has asynchronous interface, but also has synchronous interface. So developer can choose when and where to block.
+Asynchronous client not only has asynchronous interface, but also has synchronous interface. So developers can choose when and where to block.
 
 		#include <rest_rpc/rpc.hpp>
 
@@ -222,17 +222,17 @@ Asynchronous client not only has asynchronous interface, but also has synchronou
 
 		int main()
 		{
-			// 同前面的异步客户端一样的代码
+			// same code as asynchronous client before
 			using namespace std::chorno_literals;
 			using async_client_t = timax::rpc::async_client<timax::rpc::msgpack_codec>;
 			auto endpoint = get_tcp_endpoint("127.0.0.1", 9000);
 			async_client_t async_client;
 
-			// RPC调用接口会返回一个task，类似std::future
+			// RPC call will return a task, similar to std::future
 			auto task = client.call(endpoint, client::add, 1, 2);
 
-			// 调用get会阻塞调用线程，直到超时或者结果返回
-			// 请不要试图在多个线程同时调用get，rest_rpc没有保证get的线程安全性
+			// get function will block the call function until timeout or the result is return
+			// do not run get in multiple threads, because get is not thread safe function
 			try
 			{
 				auto result = taks.get();
@@ -240,14 +240,14 @@ Asynchronous client not only has asynchronous interface, but also has synchronou
 			}
 			catch(timax::rpc::exception const& error)
 			{
-				// 服务器的错误返回，会以异常的形式抛给用户，相当于纯异步接口的when_error
+				// the error from server, throw as exception to client, equivalent to pure asynchronous interface of when_error
 				std::cout << error.get_error_message() << std::endl;
 			}
 			
 			return 0;
 		}
 
-## 性能测试
+## Performance Testing
 rest_rpc的性能很高，下面是用异步客户端对add RPC服务接口做的性能测试结果，因为RPC是请求-响应模式，所以实际上做的是含有业务逻辑的pingpang测试，包括数据解包、业务执行、结果打包发送的过程。。
 ![](bench.png)
 
