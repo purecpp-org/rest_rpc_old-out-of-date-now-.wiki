@@ -1,12 +1,12 @@
 # Simple RPC framework [rest_rpc](https://github.com/topcpporg/rest_rpc) released the first official version 
 
-rest_rpc is a project created by the c ++ open source community ([purecpp.org] (http://purecpp.org)). It's developed using modern c++. The first version was released after several iterations and refactoring. rest_rpc is a easy to use, flexible, high-performance, cross-platform RPC framework. What  are the characteristics of rest_rpc, compared to other RPC frameworks which is developed by other large companies?
+rest_rpc is a project created by the c ++ open source community ([purecpp.org] (http://purecpp.org)). It's developed using modern c++. The first version was released after several iterations and refactoring. rest_rpc is an easy to use, flexible, high-performance, cross-platform RPC framework. What  are the characteristics of rest_rpc, compared to other RPC frameworks which is developed by other large companies?
 
 ## Features
 
-- Call as **local function**
+- Call just like **local function** call
 - Easy to use: developers only need to focus on business
-- Flexible: the serialization method can be freely customized, such as json，msgpack
+- Flexible: the serialization method can be freely customized, defalut surpport json，msgpack
 - Supports synchronous and asynchronous calls
 
 These features are also mentioned in the article of [The standards how to evaluate an RPC](http://blog.csdn.net/qicosmos/article/details/52386920). rest_rpc comply with these standards fully. There is no doubt that it's a really excellent RPC framework, and owns huge development and growth prospects.
@@ -14,7 +14,7 @@ These features are also mentioned in the article of [The standards how to evalua
 The business logic processing of traditional network library is generally divided into the following five steps:
 
 1. Receive nework data;
-2. Analysis network data;
+2. Unpack network data;
 3. Call business logic;
 4. Pack result;
 5. Send data.
@@ -25,7 +25,7 @@ There's only one step if you use rest_rpc.
 
 rest_rpc provides **one-stop service**. The other four steps are omitted altogether. Developers only need to focus on business logic, save much labor and worries!
 
-The most important feature of rest_rpc is easy to use. The developers can invoke the RPC service interface as the local call, only to focus on their own business logic, without understanding of the framework or the network. rest_rpc is also very flexible, the developers can choose the way of serialization, and also support the custom serialization.
+The most important feature of rest_rpc is easy to use. The developers can invoke the RPC service interface just like the local call, only to focus on their own business logic, without understanding details of the framework or the network. rest_rpc is also very flexible, the developers can choose the way of serialization, and also support the custom serialization.
 
 ## Usage
 
@@ -80,7 +80,7 @@ Let's use a simple example to demonstrate how to use rest_rpc. The server provid
 			assert(result == 3);
 		}
 
-An RPC program is completed now. The codes of both server and client are very small. Developers only need to focus on business logic, no need to concern for network or framework details. The program run as local function, is very easy to use, without any restrictions.
+An RPC program is completed now. The codes of both server and client are very few，no more than 10 lines. Developers only need to focus on business logic, no need to concern for network or framework details. The framework is very easy to use, without any restrictions.
 
 - Asynchronous client side code
 
@@ -251,7 +251,7 @@ Asynchronous client not only has asynchronous interface, but also has synchronou
 rest_rpc has very high performance. The following test result of add RPC service interface is using asynchronous client. Because RPC is the request-response model, so this is a ping-pong test include the business logic, data unpacking, business execution, data packing and sending process in fact.
 ![](https://github.com/topcpporg/rest_rpc/blob/master/bench.png)
 
-Above test is run on a 12 core (2.4G Hz) 24-thread server, the CPU utilization is 63% when qps is 460000.
+Above test is run on a 12 core (2.4G Hz) 24-thread server, the CPU utilization is 63% when qps is 460,000.
 
 ## Code quality
 The below picture is created by code quality detect tool.
