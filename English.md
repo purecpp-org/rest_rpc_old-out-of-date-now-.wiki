@@ -82,9 +82,9 @@ Let's use a simple example to demonstrate how to use rest_rpc. The server provid
 
 An RPC program is completed now. The codes of both server and client are very small. Developers only need to focus on business logic, no need to concern for network or framework details. The program run as local function, is very easy to use, without any restrictions.
 
-- 异步客户端代码
+- Asynchronous client side code
 
-#### 一个更复杂的例子
+#### A more complex example
 
 这个例子将展示RPC接口中含有二进制数据的情况，有些RPC框架如果要支持二进制的话，需要将二进制做一些转换，比如base64转换之类的，rest_rpc支持原始的二进制数据，无需做任何转换。
 
