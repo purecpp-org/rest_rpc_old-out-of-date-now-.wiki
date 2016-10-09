@@ -1,6 +1,6 @@
 # rest_rpc is a simple RPC framework, the first official version has been released 
 
-[rest_rpc](https://github.com/topcpporg/rest_rpc) is a project created by the c ++ open source community ([purecpp.org] (http://purecpp.org)).在经过多次迭代和重构之后，终于发布第一个版本了。rest_rpc是modern c++开发的一个易用、灵活、跨平台和高性能的RPC框架。和国内外一些大公司开发的RPC框架相比，rest_rpc有哪些特色呢？
+[rest_rpc](https://github.com/topcpporg/rest_rpc) is a project created by the c ++ open source community ([purecpp.org] (http://purecpp.org)). It's developed using modern c++. The first version was released after several iterations and refactoring. rest_rpc is a easy to use, flexible, high-performance, cross-platform RPC framework. What  are the characteristics of rest_rpc, compared to other RPC frameworks which is developed by other large companies?
 
 ## rest_rpc的特点
 [rest_rpc](https://github.com/topcpporg/rest_rpc)具备下面几个特点
