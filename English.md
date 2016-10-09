@@ -1,4 +1,4 @@
-# rest_rpc(a simple RPC framework) released the first official version 
+# Simple RPC framework rest_rpc released the first official version 
 
 [rest_rpc](https://github.com/topcpporg/rest_rpc) is a project created by the c ++ open source community ([purecpp.org] (http://purecpp.org)). It's developed using modern c++. The first version was released after several iterations and refactoring. rest_rpc is a easy to use, flexible, high-performance, cross-platform RPC framework. What  are the characteristics of rest_rpc, compared to other RPC frameworks which is developed by other large companies?
 
@@ -11,9 +11,9 @@
 
 These features are also mentioned in the article of [The standards how to evaluate an RPC](http://blog.csdn.net/qicosmos/article/details/52386920). rest_rpc comply with these standards fully. There is no doubt that it's a really excellent RPC framework, and owns huge development and growth prospects.
 
-The process of dealing with business logic by traditional network library is generally divided into the following five steps:
+The business logic processing of traditional network library is generally divided into the following five steps:
 
-1. 接收网络数据；
+1. receive nework data;
 2. 解析网络数据；
 3. 调用业务逻辑；
 4. 打包结果；
