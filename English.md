@@ -210,6 +210,7 @@ Synchronous client will block the call thread, this reduces performance when sim
 		}
 
 - Asynchronous client's synchronous interface
+
 Asynchronous client not only has asynchronous interface, but also has synchronous interface. So developer can choose when and where to block.
 
 		#include <rest_rpc/rpc.hpp>
