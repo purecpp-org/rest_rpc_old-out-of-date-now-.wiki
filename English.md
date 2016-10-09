@@ -312,7 +312,7 @@ Because of pub/sub mode's natural asynchronous properties, we only achieve this 
 			// .....
 		}
 
-- Sub client code
+- Sub client side code
 
 		#include <rest_rpc/client.hpp>
 		using namespace timax::rpc;
