@@ -1,8 +1,8 @@
-# Simple RPC framework rest_rpc released the first official version 
+# Simple RPC framework [rest_rpc](https://github.com/topcpporg/rest_rpc) released the first official version 
 
-[rest_rpc](https://github.com/topcpporg/rest_rpc) is a project created by the c ++ open source community ([purecpp.org] (http://purecpp.org)). It's developed using modern c++. The first version was released after several iterations and refactoring. rest_rpc is a easy to use, flexible, high-performance, cross-platform RPC framework. What  are the characteristics of rest_rpc, compared to other RPC frameworks which is developed by other large companies?
+rest_rpc is a project created by the c ++ open source community ([purecpp.org] (http://purecpp.org)). It's developed using modern c++. The first version was released after several iterations and refactoring. rest_rpc is a easy to use, flexible, high-performance, cross-platform RPC framework. What  are the characteristics of rest_rpc, compared to other RPC frameworks which is developed by other large companies?
 
-## features of [rest_rpc](https://github.com/topcpporg/rest_rpc)
+## Features
 
 - Call as **local function**
 - Easy to use: developers only need to focus on business
@@ -27,7 +27,7 @@ rest_rpc provides **one-stop service**. The other four steps are omitted altoget
 
 The most important feature of rest_rpc is easy to use. The developers can invoke the RPC service interface as the local call, only to focus on their own business logic, without understanding of the framework or the network. rest_rpc is also very flexible, the developers can choose the way of serialization, and also support the custom serialization.
 
-## rest_rpc的使用
+## Usage
 
 我们以一个最简单的例子来展示如何使用rest_rpc，这个例子中，服务器提供了一个 int add(int a, int b) RPC服务接口，客户端通过RPC调用获取远程调用的结果。
 
