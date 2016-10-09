@@ -5,9 +5,9 @@
 ## features of [rest_rpc](https://github.com/topcpporg/rest_rpc)
 
 - Call as **local function**
-- 使用简单，用户只需要关注业务即可
-- 灵活，RPC调用的序列化方式可以自由定制，比如支持json，支持msgpack等方式
-- 支持同步和异步调用
+- Easy to use: developers only need to focus on business
+- Flexible: the serialization method can be freely customized, such as json，msgpack
+- Supports synchronous and asynchronous calls
 
 这几个特点也是之前的文章里提到的[评价一个RPC是否好用的标准](http://blog.csdn.net/qicosmos/article/details/52386920)，无疑rest_rpc完全符合这些标准，是一个真正好用的RPC，并且还走得更远。
 
