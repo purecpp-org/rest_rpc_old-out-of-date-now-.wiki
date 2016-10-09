@@ -60,12 +60,12 @@ Let's use a simple example to demonstrate how to use rest_rpc. The server provid
 		#include <rest_rpc/client.hpp>
 		using namespace timax::rpc;
 
-		// Defines the call definition, check the call at compile time
+		// Defines the call definition, check the grammar at compile time
 		TIMAX_DEFINE_PROTOCOL(add, int(int, int));
 
 		int main()
 		{
-			// Define synchronous client type and msgpack serialization method 
+			// Define synchronous client and msgpack serialization
 			sync_client<msgpack_codec> client; 
 			
 			// C++ client only need to set the endpoint, no need to to create a connection manually
@@ -104,36 +104,35 @@ This example will demonstrate the RPC interface which contains binary data. Some
 		int main()
 		{
 			using codec_type = msgpack_codec; // Select serialization, support json, msgpack, users can can extend
-			auto sp = std::make_shared<server<codec_type>>(port, thread_num); //创建server
+			auto sp = std::make_shared<server<codec_type>>(port, thread_num); // create server
 
 			test t;
 
-			// 使用timax::bind来绑定类的成员函数调用
+			// use timax::bind to bind class memeber function
 			sp->register_handler("compose", timax::bind(&test::compose, &t)); 
 	
 			sp->start();
 			// ...
 		}	
 
-- 客户端代码
+- Client side code
 
 		#include <rest_rpc/client.hpp>
 		using namespace timax::rpc;
 
-		//定义调用约定，为了在编译期检查调用是否有误
+		// Defines the call definition, check the grammar at compile time
 		TIMAX_DEFINE_PROTOCOL(compose, void(int, const std::string&, blob_t, double));
 
 		int main()
 		{
-			sync_client<msgpack_codec> client; //定义客户端类型为同步，序列化方式为msgpack
+			sync_client<msgpack_codec> client; // Define synchronous client type and msgpack serialization
 			
 			auto endpoint = get_tcp_endpoint("127.0.0.1", port); 
 
-			client.call(endpoint, compose, 1, "test", blob_t("data", 4), 2.5); //RPC调用
+			client.call(endpoint, compose, 1, "test", blob_t("data", 4), 2.5); // so easy to use, rest_rpc does most of the work for you
 		}
-使用方式还是那么简单，自然，因为rest_rpc框架已经帮你做了绝大部分事情了。
 
-## rest_rpc编译
+## Compile
 rest_rpc是由c++14编写的，因此需要支持C++14的编译器，windwos上需要vs2015, linux需要gcc5.0+, 除此之外还用到了boost，因此还需要boost库。
 
 ## RPC调用需要注意的地方
