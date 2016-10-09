@@ -2,10 +2,9 @@
 
 [rest_rpc](https://github.com/topcpporg/rest_rpc) is a project created by the c ++ open source community ([purecpp.org] (http://purecpp.org)). It's developed using modern c++. The first version was released after several iterations and refactoring. rest_rpc is a easy to use, flexible, high-performance, cross-platform RPC framework. What  are the characteristics of rest_rpc, compared to other RPC frameworks which is developed by other large companies?
 
-## features of rest_rpc
-[rest_rpc](https://github.com/topcpporg/rest_rpc)具备下面几个特点
+## features of [rest_rpc](https://github.com/topcpporg/rest_rpc)
 
-- 真的像**本地函数**一样调用
+- Call as **local function**
 - 使用简单，用户只需要关注业务即可
 - 灵活，RPC调用的序列化方式可以自由定制，比如支持json，支持msgpack等方式
 - 支持同步和异步调用
