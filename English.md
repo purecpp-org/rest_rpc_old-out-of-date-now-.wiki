@@ -4,7 +4,7 @@ rest_rpc is a project created by the c ++ open source community ([purecpp.org] (
 
 ## Features
 
-- Call just like **local function** call
+- RPC call just like **local function** call
 - Easy to use: developers only need to focus on business
 - Flexible: the serialization method can be freely customized, defalut surpport json，msgpack
 - Supports synchronous and asynchronous calls
