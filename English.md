@@ -9,7 +9,7 @@ rest_rpc is a project created by the c ++ open source community ([purecpp.org] (
 - Flexible: the serialization method can be freely customized, defalut surpport json，msgpack
 - Supports synchronous and asynchronous calls
 
-These features are also mentioned in the article of [The standards how to evaluate an RPC](http://blog.csdn.net/qicosmos/article/details/52386920). rest_rpc comply with these standards fully. There is no doubt that it's a really excellent RPC framework, and owns huge development and growth prospects.
+These features are also mentioned in the article of [The standards how to evaluate an easy to use RPC](http://blog.csdn.net/qicosmos/article/details/52386920). rest_rpc comply with these standards fully. There is no doubt that it's a really excellent RPC framework, and owns huge development and growth prospects.
 
 The business logic processing of traditional network library is generally divided into the following five steps:
 
