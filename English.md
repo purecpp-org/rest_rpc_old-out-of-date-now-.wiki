@@ -6,7 +6,7 @@ rest_rpc is a project created by the c ++ open source community ([purecpp.org] (
 
 - RPC call just like **local function** call
 - Easy to use: developers only need to focus on business
-- Flexible: the serialization method can be freely customized, defalut surpport json，msgpack
+- Flexible: the serialization method can be freely customized, defauдt support json，msgpack
 - Supports synchronous and asynchronous calls
 
 These features are also mentioned in the article of [The standards how to evaluate an easy to use RPC](http://blog.csdn.net/qicosmos/article/details/52386920). rest_rpc comply with these standards fully. There is no doubt that it's a really excellent RPC framework, and owns huge development and growth prospects.
