@@ -197,10 +197,10 @@ Synchronous client will block the call thread, this reduces performance when sim
 			async_client_t async_client;
 
 			// Call RPC, use when_ok to register a success callback, use when_error to register a failure callback, and use timeout to set timeout time is 10 seconds
-			async_client.call(endpoint, client::add, 1, 2).when_ok([](auto r)
+			async_client.call(endpoint, client::add, 1, 2).on_ok([](auto r)
 			{
 				std::cout << r << std::endl;
-			}).when_error([](auto const& error)
+			}).on_error([](auto const& error)
 			{
 				std::cout << error.get_error_message() << std::endl;
 			}).timeout(10s);
