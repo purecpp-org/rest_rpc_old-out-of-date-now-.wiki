@@ -1,15 +1,15 @@
 # An easy to use RPC framework [rest_rpc](https://github.com/topcpporg/rest_rpc) released the first official version 
 
-rest_rpc is a project created by the c ++ open source community ([purecpp.org] (http://purecpp.org)). It's developed using modern c++. The first version was released after several iterations and refactoring. rest_rpc is an easy to use, flexible, high-performance, cross-platform RPC framework. What  are the characteristics of rest_rpc, compared to other RPC frameworks which is developed by other large companies?
+rest_rpc is a project created by the C++ open source community ([purecpp.org] (http://purecpp.org)). It's developed using modern C++. The first version was released after several iterations and refactorings. rest_rpc is an easy to use, flexible, high-performance, cross-platform RPC framework. Compare the features of rest_rpc, to the RPC frameworks developed by other large companies.
 
 ## Features
 
-- RPC call just like **local function** call
-- Easy to use: developers only need to focus on business
-- Flexible: the serialization method can be freely customized, default support json，msgpack
+- RPC called just like **local function** calls
+- Easy to use: developers only need to focus on business logic
+- Flexible: the serialization method can be freely customized, default support for JSON，msgpack
 - Supports synchronous and asynchronous calls
 
-These features are also mentioned in the article of [The standards how to evaluate an easy to use RPC](http://blog.csdn.net/qicosmos/article/details/52386920). rest_rpc comply with these standards fully. There is no doubt that it's a really excellent RPC framework, and owns huge development and growth prospects.
+These features are covered in the article of [The standards how to evaluate an easy to use RPC](http://blog.csdn.net/qicosmos/article/details/52386920). rest_rpc complies with these standards fully. There is no doubt that it's a really excellent RPC framework, and has huge development and growth prospects.
 
 The business logic processing of traditional network library is generally divided into the following five steps:
 
@@ -21,15 +21,15 @@ The business logic processing of traditional network library is generally divide
 
 There's only one step if you use rest_rpc.
 
-1. Call business logic(rest_rpc will do other tasks for you).
+1. Call business logic (rest_rpc will do other tasks for you).
 
-rest_rpc provides **one-stop service**. The other four steps are omitted altogether. Developers only need to focus on business logic, save much labor and worries!
+rest_rpc provides **one-stop service**. The other four steps are omitted altogether. Developers only need to focus on business logic, which cuts out the hassle!
 
-The most important feature of rest_rpc is easy to use. The developers can invoke the RPC service interface just like the local call, only to focus on their own business logic, without understanding details of the framework or the network. rest_rpc is also very flexible, the developers can choose the way of serialization, and also support the custom serialization.
+The most important feature of rest_rpc is ease of use. Developers can invoke the RPC service interface just like the local call, focusing on their own business logic, without understanding details of the framework or the network. rest_rpc is also very flexible, developers can choose the serialization with support for custom serialization.
 
 ## Usage
 
-Let's use a simple example to demonstrate how to use rest_rpc. The server provide an RPC service interface of int add(int a, int b). The Client get the result by RPC.
+Let's look at a simple example to demonstrate how to use rest_rpc. The server provides an RPC service interface of int add(int a, int b). The Client gets the result by RPC.
 
 - Server side code:
 
@@ -43,10 +43,14 @@ Let's use a simple example to demonstrate how to use rest_rpc. The server provid
 
 		int main()
 		{
-			using codec_type = msgpack_codec; // Select serialization, support json, msgpack, or other customized methods
+			// Select serialization, support json, msgpack, or other customized methods
+			using codec_type = msgpack_codec;
+
 			auto sp = std::make_shared<server<codec_type>>(port, thread_num); // create server
 			
-			// Register the business logic processing functions, support normal function, function object, lambda, std::function, or class member function. You can use anything, no restriction.
+			// Register the business logic processing functions. A function can be one of a
+			// normal function, a function object, a lambda, a std::function, or a class
+			// member function. You can use anything, no restriction.
 			sp->register_handler("add", add); 
 	
 			sp->start();
@@ -71,7 +75,8 @@ Let's use a simple example to demonstrate how to use rest_rpc. The server provid
 			// C++ client only need to set the endpoint, no need to to create a connection manually
 			auto endpoint = get_tcp_endpoint("127.0.0.1", port); 
 
-			// C++ rpc call is type safe, the call function will check the parameter type at compile time, and supports secure implicit conversion of function parameters
+			// C++ rpc calls are type safe, the call function will check the parameter types at
+			// compile time, and supports secure implicit conversion of function parameters
 			auto result = client.call(endpoint, add, 1, 2); 
 			assert(result == 3);
 
@@ -80,13 +85,13 @@ Let's use a simple example to demonstrate how to use rest_rpc. The server provid
 			assert(result == 3);
 		}
 
-An RPC program is completed now. The codes of both server and client are very few，no more than 10 lines. Developers only need to focus on business logic, no need to concern for network or framework details. The framework is very easy to use, without any restrictions.
+The RPC program is complete. The code for both server and client are just a few lines，no more than 10. Developers only need to focus on business logic, no need to be concerned about network or framework details. The framework is very easy to use, without any restrictions.
 
 - Asynchronous client side code
 
 #### A more complex example
 
-This example will demonstrate the RPC interface which contains binary data. Some RPC framework need to do binary conversion, such as BASE64, if encounter binary data. Rest_rpc support the original binary data, without any conversion.
+This example will demonstrate the RPC interface which contains binary data. Some RPC framework need to do binary conversion, such as BASE64, if they encounter binary data. Rest_rpc supports the original binary data, without any conversion.
 
 - Server side code
 
@@ -103,7 +108,8 @@ This example will demonstrate the RPC interface which contains binary data. Some
 
 		int main()
 		{
-			using codec_type = msgpack_codec; // Select serialization, support json, msgpack, users can can extend
+			// Select serialization, support json, msgpack, users can create custom serializations
+			using codec_type = msgpack_codec;
 			auto sp = std::make_shared<server<codec_type>>(port, thread_num); // create server
 
 			test t;
@@ -125,18 +131,20 @@ This example will demonstrate the RPC interface which contains binary data. Some
 
 		int main()
 		{
-			sync_client<msgpack_codec> client; // Define synchronous client type and msgpack serialization
+			// Define synchronous client type and msgpack serialization
+			sync_client<msgpack_codec> client;
 			
 			auto endpoint = get_tcp_endpoint("127.0.0.1", port); 
 
-			client.call(endpoint, compose, 1, "test", blob_t("data", 4), 2.5); // so easy to use, rest_rpc does most of the work for you
+			// so easy to use, rest_rpc does most of the work for you
+			client.call(endpoint, compose, 1, "test", blob_t("data", 4), 2.5);
 		}
 
 ## Compile
-rest_rpc needs c++ compiler which support c++14, sush as VS2015 on windwos, gcc 5.0+ on linux. And also need boost library 1.55+.
+rest_rpc requires a C++14 compiler, such as VS2015 on Windows or gcc 5.0+ on linux and Boost version 1.55 or later.
 
 ## Notice
-The client needs to do exception handling because the RPC call may fail. There are many reasons, such as: the network between server and client is broken; server don't provide this RPC service; Server occures internal exception. In short, the rest_rpc framework throws error codes and error messages as exceptions. So it is better to catch exceptions outside the call.
+The client needs to do exception handling because the RPC call may fail. There are several possibilities, such as: the network connection between server and client is broken; server doesn't provide this RPC service; or the server throws an internal exception. In short, the rest_rpc framework throws error codes and error messages as exceptions. So it is better to catch exceptions outside the call.
 
 		try
 		{
@@ -148,7 +156,7 @@ The client needs to do exception handling because the RPC call may fail. There a
 			std::cout << e.get_error_message() << std::endl;
 		}
 
-In addition, the server executes the business function in the io thread by default. If the user needs to perform a very time-consuming operation, rest_rpc provides an interface to perform business functions asynchronously.
+In addition, the server executes the business function in the main thread by default. If the user needs to perform a very time-consuming operation, rest_rpc provides an interface to perform business functions asynchronously.
 
 		// .....
 		namespace your_project
@@ -164,7 +172,8 @@ In addition, the server executes the business function in the io thread by defau
 		{
 			// ....
 
-			// Business functions do not block IO threads if register an asynchronous business function
+			// Business functions do not block the main thread if they are registered as
+			// asynchronous functions
 			server->async_register_handler("time_consuming", 
 				your_project::some_task_takes_a_lot_of_time);
 
@@ -172,7 +181,7 @@ In addition, the server executes the business function in the io thread by defau
 		} 
 
 ## Asynchronous client
-Synchronous client will block the call thread, this reduces performance when simplifying the logic. rest_rpc also implements an asynchronous client which is easy to use.
+Synchronous client will block the calling thread, this reduces performance when simplifying the logic. rest_rpc also implements an asynchronous client which is easy to use.
 
 - Asynchronous client example
 
@@ -196,7 +205,9 @@ Synchronous client will block the call thread, this reduces performance when sim
 			// asynchronous client instance
 			async_client_t async_client;
 
-			// Call RPC, use when_ok to register a success callback, use when_error to register a failure callback, and use timeout to set timeout time is 10 seconds
+			// Call RPC, use when_ok to register a success callback, use when_error to
+			// register a failure callback, and use timeout to set timeout time
+			// (here it is set to 10 seconds)
 			async_client.call(endpoint, client::add, 1, 2).on_ok([](auto r)
 			{
 				std::cout << r << std::endl;
@@ -211,7 +222,7 @@ Synchronous client will block the call thread, this reduces performance when sim
 
 - Asynchronous client's synchronous interface
 
-Asynchronous client not only has asynchronous interface, but also has synchronous interface. So developers can choose when and where to block.
+The asynchronous client has both an asynchronous interface and a synchronous interface. Developers can choose when and where to block.
 
 		#include <rest_rpc/rpc.hpp>
 
@@ -240,7 +251,8 @@ Asynchronous client not only has asynchronous interface, but also has synchronou
 			}
 			catch(timax::rpc::exception const& error)
 			{
-				// the error from server, throw as exception to client, equivalent to pure asynchronous interface of when_error
+				// the error from server, throw as exception to client, equivalent to
+				// pure asynchronous interface of when_error
 				std::cout << error.get_error_message() << std::endl;
 			}
 			
@@ -248,22 +260,22 @@ Asynchronous client not only has asynchronous interface, but also has synchronou
 		}
 
 ## Performance Testing
-rest_rpc has very high performance. The following test result of add RPC service interface is using asynchronous client. Because RPC is the request-response model, so this is a ping-pong test include the business logic, data unpacking, business execution, data packing and sending process in fact.
+rest_rpc has very high performance. The following test result of adding an RPC service interface is using the asynchronous client. Because RPC is the request-response model, this is a ping-pong test that includes the business logic, data unpacking, business execution, data packing, and sending process.
 ![](https://github.com/topcpporg/rest_rpc/blob/master/bench.png)
 
-Above test is run on a 12 core (2.4G Hz) 24-thread server, the CPU utilization is 63% when qps is 460,000.
+The above test was run on a 12 core (2.4G Hz) 24-thread server, the CPU utilization was 63% when QPS is 460,000.
 
 ## Code quality
-The below picture is created by code quality detect tool.
+The below picture is created by a code quality measurement tool.
 ![](https://github.com/topcpporg/rest_rpc/blob/master/code_check.png)
-The code has good readability.
+The very readable.
 
-**If you need RPC only, then you can stop reading**。
+**If you only need RPC, then you can stop reading**。
 
-If you have more expectations, please continue read.
+If you want more, please continue read.
 
 ## There is something else?
-Yes, there are some special things. rest_rpc provides not only RPC function, but also more interesting features, such as publish-subscribe! Yes, you're not wrong, rest_rpc has pub/sub function. Why does RPC framework provides pub/sub function? In fact, RPC and the pub/sub is similar. RPC can be treat as a special pub/sub model, that is, the publishers and subscribers are their own. The pub/sub model can be treat as a special extension of the RPC, that is, the person initiating the RPC call and the person receiving the RPC call result is a different person. Based on these similarities, rest_rpc implement handy the pub/sub model by the way. Pub/Sub mode is also very simple to use, almost as RPC calls. The following is a pub/sub example.
+Yes, there are some special features. rest_rpc provides not only RPC functions, but also more interesting features, such as publish-subscribe! That's right, rest_rpc has a pub/sub function. Why does RPC framework provides this pub/sub function? Because RPC and the pub/sub model are similar. RPC can be treated as a special case of the pub/sub model. The following is a pub/sub example.
 
 
 - Server side code
@@ -278,7 +290,8 @@ Yes, there are some special things. rest_rpc provides not only RPC function, but
 
 		int main()
 		{
-			using codec_type = msgpack_codec; // // Select serialization, support json, msgpack, users can can extend
+			// Select serialization, support json, msgpack, users can create custom serializations
+			using codec_type = msgpack_codec; 
 			auto sp = std::make_shared<server<codec_type>>(port, thread_num); // create server
 
 			// server provides add topic
@@ -293,7 +306,7 @@ Yes, there are some special things. rest_rpc provides not only RPC function, but
 
 - Pub client side code
 
-Because of pub/sub mode's natural asynchronous properties, we only achieve this interface for the asynchronous client, synchronization client is not supported temporarily.
+Because of pub/sub mode's natural asynchronous properties, we only achieve this interface for the asynchronous client, synchronization client is not yet supported.
 
 		#include <rest_rpc/client.hpp>
 		using namespace timax::rpc;
@@ -304,7 +317,9 @@ Because of pub/sub mode's natural asynchronous properties, we only achieve this 
 		{
 			// ......
 
-			async_client<msgpack_codec> client; // define asynchronous client and msgpack serialization
+
+			// define asynchronous client and msgpack serialization
+			async_client<msgpack_codec> client;
 			auto endpoint = get_tcp_endpoint("127.0.0.1", 9000);
 
 			client.call(endpoint，sub_add, 1, 2); // pub is essentially an RPC call
@@ -331,4 +346,4 @@ Because of pub/sub mode's natural asynchronous properties, we only achieve this 
 			// ......
 		}
 
-Pub/Sub mode is so simple. Compared to other RPC frameworks, rest_rpc provides not only easy-to-use and flexible RPC interface, but also additional pub/sub capabilities. And pub/sub can be combined with RPC calls at any time, this make the rest_rpc more powerful.
+Pub/Sub mode is so simple. Compared to other RPC frameworks, rest_rpc provides not only an easy-to-use and flexible RPC interface, but also additional pub/sub capabilities. And pub/sub can be combined with RPC calls at any time, this make the rest_rpc more powerful.
