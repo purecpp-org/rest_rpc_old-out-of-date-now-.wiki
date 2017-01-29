@@ -73,11 +73,12 @@ Let's look at a simple example to demonstrate how to use rest_rpc. The server pr
 			// Define synchronous client and msgpack serialization
 			sync_client<msgpack_codec> client; 
 			
-			// C++ client only need to set the endpoint, no need to to create a connection manually
+			// C++ client only need to set the endpoint,
+			// no need to to create a connection manually
 			auto endpoint = get_tcp_endpoint("127.0.0.1", port); 
 
-			// C++ rpc calls are type safe, the call function will check the parameter types at
-			// compile time, and supports secure implicit conversion of function parameters
+			// C++ rpc calls are type safe, the call function will check the parameter types
+			// at compile time, and supports secure implicit conversion of function parameters
 			auto result = client.call(endpoint, add, 1, 2); 
 			assert(result == 3);
 
@@ -109,7 +110,8 @@ This example will demonstrate the RPC interface which contains binary data. Some
 
 		int main()
 		{
-			// Select serialization, support json, msgpack, users can create custom serializations
+			// Select serialization, support json, msgpack
+			// users can create custom serializations
 			using codec_type = msgpack_codec;
 			auto sp = std::make_shared<server<codec_type>>(port, thread_num); // create server
 
@@ -291,9 +293,12 @@ Yes, there are some special features. rest_rpc provides not only RPC functions, 
 
 		int main()
 		{
-			// Select serialization, support json, msgpack, users can create custom serializations
-			using codec_type = msgpack_codec; 
-			auto sp = std::make_shared<server<codec_type>>(port, thread_num); // create server
+			// Select serialization, support json, msgpack
+			// users can create custom serializations
+			using codec_type = msgpack_codec;
+
+			// create server
+			auto sp = std::make_shared<server<codec_type>>(port, thread_num);
 
 			// server provides add topic
 			sp->register_handler("sub_add", &add, [sp](auto conn, auto r) 
