@@ -1,4 +1,4 @@
-# An easy to use RPC framework [rest_rpc](https://github.com/topcpporg/rest_rpc)
+# [rest_rpc](https://github.com/topcpporg/rest_rpc): An easy to use RPC framework 
 ## First official release 
 
 rest_rpc is a project created by the C++ open source community ([purecpp.org] (http://purecpp.org)). It's developed using modern C++. The first version was released after several iterations and refactorings. rest_rpc is an easy to use, flexible, high-performance, cross-platform RPC framework. Compare the features of rest_rpc, to the RPC frameworks developed by other large companies.
