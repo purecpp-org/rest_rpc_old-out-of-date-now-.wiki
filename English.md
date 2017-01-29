@@ -78,7 +78,7 @@ Let's look at a simple example to demonstrate how to use rest_rpc. The server pr
 			auto endpoint = get_tcp_endpoint("127.0.0.1", port); 
 
 			// C++ rpc calls are type safe, the call function will check the parameter types
-			// at compile time, and supports secure implicit conversion of function parameters
+			// at compile time, and supports secure implicit conversion of parameters
 			auto result = client.call(endpoint, add, 1, 2); 
 			assert(result == 3);
 
@@ -113,7 +113,9 @@ This example will demonstrate the RPC interface which contains binary data. Some
 			// Select serialization, support json, msgpack
 			// users can create custom serializations
 			using codec_type = msgpack_codec;
-			auto sp = std::make_shared<server<codec_type>>(port, thread_num); // create server
+ 
+			// create server
+			auto sp = std::make_shared<server<codec_type>>(port, thread_num);
 
 			test t;
 
@@ -245,8 +247,9 @@ The asynchronous client has both an asynchronous interface and a synchronous int
 			// RPC call will return a task, similar to std::future
 			auto task = client.call(endpoint, client::add, 1, 2);
 
-			// get function will block the call function until timeout or the result is return
-			// do not run get in multiple threads, because get is not thread safe function
+			// The get function will block the calling function until timeout or the
+			// result is returned.
+			// Do not run get in multiple threads, because get is not thread safe
 			try
 			{
 				auto result = taks.get();
