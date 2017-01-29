@@ -46,7 +46,8 @@ Let's look at a simple example to demonstrate how to use rest_rpc. The server pr
 			// Select serialization, support json, msgpack, or other customized methods
 			using codec_type = msgpack_codec;
 
-			auto sp = std::make_shared<server<codec_type>>(port, thread_num); // create server
+			// create server
+			auto sp = std::make_shared<server<codec_type>>(port, thread_num);
 			
 			// Register the business logic processing functions. A function can be one of a
 			// normal function, a function object, a lambda, a std::function, or a class
